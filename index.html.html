@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>글로벌정책연수 여행일정표 — Barcelona · Sevilla · Porto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f1e4;
+    --paper-deep:#efe6d2;
+    --ink:#2b241a;
+    --ink-soft:#5c5344;
+    --line:#d9cbab;
+
+    --bcn-1:#1f6f8b;   /* cobalt */
+    --bcn-2:#e0a419;   /* gold */
+    --bcn-3:#c1502e;   /* terracotta */
+    --bcn-4:#3f8f5f;   /* emerald */
+
+    --sev-1:#b5651d;   /* ochre */
+    --sev-2:#2a5c8a;   /* azure */
+    --sev-3:#e8b13a;   /* sun */
+
+    --por-1:#1b4f72;   /* azulejo blue */
+    --por-2:#7ea0b8;   /* pale blue */
+    --por-3:#8a8f94;   /* granite */
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Work Sans", sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces", serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:76px 24px 54px;
+    text-align:center;
+    background:
+      linear-gradient(180deg, rgba(31,111,139,0.06), rgba(181,101,29,0.05) 45%, rgba(27,79,114,0.07)),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 8% 20%, var(--bcn-2) 0 3px, transparent 3px),
+      radial-gradient(circle at 92% 15%, var(--sev-1) 0 3px, transparent 3px),
+      radial-gradient(circle at 15% 85%, var(--por-1) 0 3px, transparent 3px),
+      radial-gradient(circle at 85% 82%, var(--bcn-1) 0 3px, transparent 3px);
+    opacity:.35;
+    pointer-events:none;
+  }
+  .hero .eyebrow{
+    font-size:13px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(30px, 5vw, 52px);
+    margin:0 0 10px;
+  }
+  .hero .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  .route-strip{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:"Fraunces", serif;
+    font-size:17px;
+  }
+  .route-strip .stop{
+    padding:6px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--ink);
+    background:#fff;
+  }
+  .route-strip .arrow{ color:var(--ink-soft); font-size:14px; }
+  .stop.bcn{border-color:var(--bcn-1); color:var(--bcn-1);}
+  .stop.sev{border-color:var(--sev-1); color:var(--sev-1);}
+  .stop.por{border-color:var(--por-1); color:var(--por-1);}
+
+  /* ===== NAV ===== */
+  .jumpnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; gap:0; justify-content:center; flex-wrap:wrap;
+    background:rgba(247,241,228,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:10px 12px;
+  }
+  .jumpnav a{
+    font-family:"Work Sans", sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    text-decoration:none;
+    padding:7px 12px;
+    border-radius:8px;
+    white-space:nowrap;
+  }
+  .jumpnav a:hover{ background:var(--paper-deep); color:var(--ink); }
+
+  /* ===== CITY SECTION ===== */
+  .city-block{ padding:64px 0 20px; }
+  .city-head{
+    max-width:920px; margin:0 auto 40px; padding:0 24px;
+    display:flex; align-items:baseline; gap:18px; flex-wrap:wrap;
+  }
+  .city-head .num{
+    font-family:"Fraunces", serif; font-size:15px; font-weight:600;
+    color:#fff; background:var(--accent); padding:4px 12px; border-radius:999px;
+  }
+  .city-head h2{ font-size:clamp(26px,4vw,38px); margin:0; color:var(--accent);}
+  .city-head .en{ font-size:14px; color:var(--ink-soft); font-family:"Work Sans"; }
+  .city-block.barcelona{ --accent:var(--bcn-1); }
+  .city-block.sevilla{ --accent:var(--sev-1); }
+  .city-block.porto{ --accent:var(--por-1); background:linear-gradient(180deg, transparent, #eef4f8 12%, #eef4f8 88%, transparent);}
+
+  .tile-divider{
+    height:14px; max-width:920px; margin:0 auto 46px; padding:0 24px;
+  }
+  .tile-divider span{
+    display:block; height:6px; border-radius:4px;
+    background:repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 26px);
+    opacity:.55;
+  }
+
+  /* ===== DAY BLOCK ===== */
+  .day{
+    max-width:920px; margin:0 auto 58px; padding:0 24px;
+    scroll-margin-top:70px;
+  }
+  .day-label{
+    display:flex; align-items:center; gap:14px; margin-bottom:22px;
+  }
+  .day-label .badge{
+    font-family:"Fraunces", serif; font-weight:700; font-size:20px;
+    color:var(--accent); border:2px solid var(--accent); border-radius:50%;
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; background:#fff;
+  }
+  .day-label .txt h3{ margin:0; font-size:20px; }
+  .day-label .txt .date{ font-size:13px; color:var(--ink-soft); }
+
+  /* timeline row (transit / meal / hotel / shopping) */
+  .row{
+    display:grid; grid-template-columns:78px 1fr; gap:14px;
+    padding:10px 0; border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .row:last-child{border-bottom:none;}
+  .row .time{ color:var(--ink-soft); font-variant-numeric:tabular-nums; font-size:13px; padding-top:2px;}
+  .row .content{ display:flex; gap:10px; align-items:flex-start;}
+  .row .tag{
+    flex-shrink:0; font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px;
+    color:#fff; margin-top:1px; white-space:nowrap;
+  }
+  .tag.move{ background:#9a8f78; }
+  .tag.food{ background:var(--bcn-3); }
+  .tag.stay{ background:#6b6558; }
+  .tag.shop{ background:var(--bcn-2); }
+  .tag.interview{ background:#7a4fa0; }
+  .row .name{ font-weight:600; }
+  .row .note{ display:block; color:var(--ink-soft); font-size:13px; margin-top:1px;}
+
+  /* sight card (photo + description) */
+  .sight{
+    display:grid; grid-template-columns:220px 1fr; gap:22px;
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    overflow:hidden; margin:16px 0 22px;
+    box-shadow:0 2px 10px rgba(43,36,26,0.05);
+  }
+  .sight .ph{ width:100%; height:100%; min-height:170px; object-fit:cover; display:block; }
+  .sight .body{ padding:18px 20px 18px 0; }
+  .sight .kicker{
+    font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:4px;
+  }
+  .sight h4{ margin:0 0 6px; font-family:"Fraunces", serif; font-size:19px; }
+  .sight .time-note{ font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;}
+  .sight p{ margin:0; font-size:14px; color:#3d362a; }
+  .sight .tip{
+    margin-top:10px; font-size:12.5px; color:var(--ink-soft);
+    padding-top:8px; border-top:1px dashed var(--line);
+  }
+  .sight .tip b{ color:var(--ink); }
+
+  @media (max-width:600px){
+    .sight{ grid-template-columns:1fr; }
+    .sight .ph{ height:190px; }
+    .sight .body{ padding:16px; }
+    .row{ grid-template-columns:60px 1fr; }
+  }
+
+  footer{
+    text-align:center; padding:50px 24px 70px; color:var(--ink-soft); font-size:12.5px;
+  }
+  footer .line{ width:60px; height:2px; background:var(--line); margin:0 auto 18px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Global Design Policy Training · 2026.08.01 – 08.09</div>
+  <h1>글로벌정책연수 여행일정표</h1>
+  <div class="subtitle">서울시 디자인정책담당관 · 스페인 · 포르투갈 9일간의 기록</div>
+  <div class="route-strip">
+    <span class="stop bcn">Barcelona</span><span class="arrow">✈</span>
+    <span class="stop sev">Sevilla</span><span class="arrow">✈</span>
+    <span class="stop por">Porto</span><span class="arrow">✈</span>
+    <span class="stop">Lisboa</span>
+  </div>
+</header>
+
+<nav class="jumpnav">
+  <a href="#day1">8.1 이동</a>
+  <a href="#day2">8.2 바르셀로나①</a>
+  <a href="#day3">8.3 바르셀로나②</a>
+  <a href="#day4">8.4 세비야 이동</a>
+  <a href="#day5">8.5 세비야</a>
+  <a href="#day6">8.6 포르투 이동</a>
+  <a href="#day7">8.7 포르투</a>
+  <a href="#day8">8.8 리스본 이동</a>
+</nav>
+
+<main>
+
+<!-- ============ BARCELONA ============ -->
+<section class="city-block barcelona" id="barcelona">
+  <div class="city-head">
+    <span class="num">01</span>
+    <h2>Barcelona</h2>
+    <span class="en">바르셀로나 · 8.1 (토) – 8.4 (화)</span>
+  </div>
+  <div class="tile-divider"><span></span></div>
+
+  <!-- DAY 1 -->
+  <div class="day" id="day1">
+    <div class="day-label">
+      <div class="badge">1</div>
+      <div class="txt"><h3>이동일 — 인천 → 바르셀로나</h3><div class="date">8월 1일 (토)</div></div>
+    </div>
+    <div class="row"><div class="time">11:05<br>–19:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">비행기 (바르셀로나 엘프라트 공항 도착)</span><span class="note">출발은 한국 기준, 도착은 스페인 기준 시각 · 소요 7시간 55분</span></div></div></div>
+    <div class="row"><div class="time">19:00<br>–20:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">공항 → 숙소</span><span class="note">A2 에어로버스 → 54번 버스 환승</span></div></div></div>
+    <div class="row"><div class="time">20:00<br>–20:30</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">세르코텔 카스페 체크인</span><span class="note">₩428,164</span></div></div></div>
+    <div class="row"><div class="time">20:30<br>–22:00</div><div class="content"><span class="tag food">식당</span><div><span class="name">늦은 저녁식사</span><span class="note">식당 미정</span></div></div></div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day" id="day2">
+    <div class="day-label">
+      <div class="badge">2</div>
+      <div class="txt"><h3>가우디의 도시 — 구엘공원 · 사그라다 파밀리아</h3><div class="date">8월 2일 (일)</div></div>
+    </div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Park_G%C3%BCell_Barcelona.jpg?width=700" alt="Park Güell" loading="lazy">
+      <div class="body">
+        <div class="kicker">09:00 – 11:20 · 여행</div>
+        <h4>구엘 공원 (Park Güell)</h4>
+        <div class="time-note">입장료 €12.00 · 숙소에서 택시 14분</div>
+        <p>가우디가 설계한 언덕 위 공원으로, 알록달록한 트렌카디스(깨진 타일) 모자이크 벤치와 도마뱀 분수가 상징입니다. 기둥이 늘어선 회랑과 파도 모양 난간에서 바르셀로나 시내와 지중해 전망을 함께 즐길 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">11:20<br>–12:40</div><div class="content"><span class="tag food">식당</span><div><span class="name">점심 — Restaurant Cadí</span><span class="note">스페인 요리 전반(빠에야·뽈뽀·타파스·하몽 등)</span></div></div></div>
+    <div class="row"><div class="time">12:40<br>–13:30</div><div class="content"><span class="tag food">여행</span><div><span class="name">카페 · 츄러스 · 젤라또</span></div></div></div>
+    <div class="row"><div class="time">13:30<br>–13:50</div><div class="content"><span class="tag move">이동</span><div><span class="name">사그라다 파밀리아로 이동</span><span class="note">V19 버스 23분 또는 택시 6분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sagrada_Familia_01.jpg?width=700" alt="Sagrada Família" loading="lazy">
+      <div class="body">
+        <div class="kicker">13:50 – 17:00 · 여행</div>
+        <h4>사그라다 파밀리아 (Sagrada Família)</h4>
+        <div class="time-note">입장료 €36.00 · 14:00 성당, 14:15 타워 예약</div>
+        <p>1882년 착공 이후 140여 년째 건축 중인 가우디의 미완성 걸작. 옥수수 모양 첨탑과 자연에서 영감받은 유기적 곡선, 스테인드글라스를 통해 쏟아지는 빛이 인상적인 세계문화유산입니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">17:00<br>–17:15</div><div class="content"><span class="tag move">이동</span><div><span class="name">카사 밀라로 이동</span><span class="note">L5 메트로 10분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Mil%C3%A0_-_Barcelona,_Spain_-_Jan_2007.jpg?width=700" alt="Casa Milà" loading="lazy">
+      <div class="body">
+        <div class="kicker">17:15 – 18:15 · 여행</div>
+        <h4>카사 밀라 (La Pedrera)</h4>
+        <div class="time-note">입장료 €29.00</div>
+        <p>물결치는 석회암 파사드 때문에 '채석장'이라는 뜻의 '라 페드레라'라는 별명으로도 불립니다. 옥상의 전사 모양 굴뚝과 환기구 조형물이 특히 유명합니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">18:15<br>–18:25</div><div class="content"><span class="tag move">이동</span><div><span class="name">도보 10분</span></div></div></div>
+    <div class="row"><div class="time">18:25<br>–18:55</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">라치나타 — 올리브오일 쇼핑</span></div></div></div>
+    <div class="row"><div class="time">18:55<br>–19:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">도보 5분</span></div></div></div>
+    <div class="row"><div class="time">19:00<br>–20:20</div><div class="content"><span class="tag food">식당</span><div><span class="name">비니투스</span><span class="note">근처 델라크렘 젤라또 가게 있음</span></div></div></div>
+    <div class="row"><div class="time">20:20<br>–20:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">카사 바트요로 이동</span><span class="note">도보 13분 · 택시 6분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Batll%C3%B3_01.jpg?width=700" alt="Casa Batlló" loading="lazy">
+      <div class="body">
+        <div class="kicker">20:30 – 22:00 · 여행</div>
+        <h4>카사 바트요 (Casa Batlló)</h4>
+        <div class="time-note">입장료 €34.00</div>
+        <p>뼈처럼 유려한 발코니와 용의 등을 형상화한 지붕 타일로 유명한 가우디의 대표작. 밤에는 조명이 들어와 낮과는 또 다른 분위기를 냅니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">22:00<br>–22:20</div><div class="content"><span class="tag move">이동</span><div><span class="name">숙소 복귀</span><span class="note">54번 버스 15분</span></div></div></div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day" id="day3">
+    <div class="day-label">
+      <div class="badge">3</div>
+      <div class="txt"><h3>고딕 지구 산책 — 대성당 · 보케리아 예고</h3><div class="date">8월 3일 (월)</div></div>
+    </div>
+    <div class="row"><div class="time">09:00<br>–09:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">바르셀로나 대성당으로 이동</span><span class="note">도보 23분 · 버스 약 20분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Main_facade_of_Barcelona_Cathedral_-_2013.JPG?width=700" alt="Barcelona Cathedral" loading="lazy">
+      <div class="body">
+        <div class="kicker">09:30 – 11:00 · 여행</div>
+        <h4>바르셀로나 대성당</h4>
+        <p>고딕 지구 중심에 자리한 대성당으로, 회랑에는 전설 속 13마리의 거위가 산다는 정원이 있습니다. 화려한 첨탑과 좁은 골목 사이로 보이는 실루엣이 인상적입니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">11:00<br>–11:10</div><div class="content"><span class="tag move">이동</span><div><span class="name">도보 10분</span></div></div></div>
+    <div class="row"><div class="time">11:10<br>–12:30</div><div class="content"><span class="tag food">식당</span><div><span class="name">점심 — Prado de Flores Restaurant</span></div></div></div>
+    <div class="row"><div class="time">12:40<br>–13:20</div><div class="content"><span class="tag move">여행</span><div><span class="name">산 펠립 네리 광장</span><span class="note">도보 10분 · 조용한 숨은 광장</span></div></div></div>
+    <div class="row"><div class="time">13:20<br>–13:30</div><div class="content"><span class="tag food">식당</span><div><span class="name">추레리아 마누엘 산 로만</span><span class="note">도보 2분 · 츄러스 포장</span></div></div></div>
+    <div class="row"><div class="time">13:30<br>–14:10</div><div class="content"><span class="tag move">여행</span><div><span class="name">비스베 다리 & 산 하우메 광장</span><span class="note">도보 5분</span></div></div></div>
+    <div class="row"><div class="time">14:10<br>–14:40</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">Cereria Subirà</span><span class="note">도보 3분 · 바르셀로나에서 가장 오래된 양초 상점</span></div></div></div>
+    <div class="row"><div class="time">14:40<br>–15:00</div><div class="content"><span class="tag food">식당</span><div><span class="name">젤라띠 디 마르코</span><span class="note">도보 1분</span></div></div></div>
+    <div class="row"><div class="time">15:00<br>–15:40</div><div class="content"><span class="tag move">여행</span><div><span class="name">레이알 광장</span><span class="note">도보 7분 · 야자수와 가스등이 늘어선 광장</span></div></div></div>
+    <div class="row"><div class="time">15:40<br>–16:10</div><div class="content"><span class="tag move">여행</span><div><span class="name">구엘 저택 (외관)</span><span class="note">도보 3분 · 월요일 휴무로 내부 관람 불가</span></div></div></div>
+    <div class="row"><div class="time">16:10<br>–17:40</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">부보</span><span class="note">도보 10분 · 근처 드럭스토어도 함께</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Platja_de_la_Barceloneta.jpg?width=700" alt="Barceloneta Beach" loading="lazy">
+      <div class="body">
+        <div class="kicker">17:40 – 18:40 · 여행</div>
+        <h4>바르셀로네타 해변</h4>
+        <div class="time-note">도보 20분 · 버스 10분</div>
+        <p>구시가와 가까운 도심 해변으로, 산책로를 따라 해산물 레스토랑과 노천 바가 이어집니다. 노을 무렵 산책하기 좋습니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">18:40<br>–20:00</div><div class="content"><span class="tag food">식당</span><div><span class="name">저녁 — Maná 75</span></div></div></div>
+    <div class="row"><div class="time">20:00<br>–20:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">메르카도나로 이동</span></div></div></div>
+    <div class="row"><div class="time">20:30<br>–21:30</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">메르카도나 장보기</span></div></div></div>
+    <div class="row"><div class="time">21:30<br>–21:40</div><div class="content"><span class="tag move">이동</span><div><span class="name">숙소로 이동</span><span class="note">도보 10분</span></div></div></div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day" id="day4">
+    <div class="day-label">
+      <div class="badge">4</div>
+      <div class="txt"><h3>보케리아 시장, 그리고 세비야로</h3><div class="date">8월 4일 (화)</div></div>
+    </div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercat_de_la_boqueria.jpg?width=700" alt="La Boqueria Market" loading="lazy">
+      <div class="body">
+        <div class="kicker">09:30 – 11:00 · 여행</div>
+        <h4>보케리아 시장 (La Boqueria)</h4>
+        <div class="time-note">숙소에서 도보 30분</div>
+        <p>1217년부터 이어져 온 바르셀로나 최대 재래시장. 생과일주스, 하몽, 신선한 해산물 좌판이 가득해 아침 겸 구경하기 좋습니다. 시간이 남으면 근처 카페도 추천.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">11:00<br>–11:30</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">뚜론 비센스</span><span class="note">도보 4분 · 스페인 전통 누가 과자</span></div></div></div>
+    <div class="row"><div class="time">11:30<br>–12:00</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">숙소 복귀 후 체크아웃</span></div></div></div>
+    <div class="row"><div class="time">12:00<br>–13:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">호텔 → 공항</span></div></div></div>
+    <div class="row"><div class="time">13:00<br>–17:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">바르셀로나 → 세비야</span><span class="note">항공료 €85.20</span></div></div></div>
+    <div class="row"><div class="time">17:00<br>–18:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">세비야 공항 → 숙소</span></div></div></div>
+    <div class="row"><div class="time">18:00<br>–18:30</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">Santa María Apartments 체크인</span><span class="note">₩90,901</span></div></div></div>
+    <div class="row"><div class="time">18:30<br>–18:50</div><div class="content"><span class="tag move">이동</span><div><span class="name">식당으로 이동</span></div></div></div>
+    <div class="row"><div class="time">18:50<br>–20:20</div><div class="content"><span class="tag food">식당</span><div><span class="name">저녁 — Barrio Cervecería Sevillana</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg?width=700" alt="Plaza de España" loading="lazy">
+      <div class="body">
+        <div class="kicker">20:20 – 22:00 · 여행</div>
+        <h4>스페인 광장 (Plaza de España)</h4>
+        <div class="time-note">식당에서 도보 10분 · 일몰이 아름다운 시간</div>
+        <p>1929년 이베로아메리카 박람회를 위해 지어진 반원형 광장. 운하와 다리, 스페인 58개 지방을 상징하는 타일 벽화가 늘어서 있어 해질녘 산책 명소로 꼽힙니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">22:00<br>–22:20</div><div class="content"><span class="tag move">이동</span><div><span class="name">숙소로 이동</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ SEVILLA ============ -->
+<section class="city-block sevilla" id="sevilla">
+  <div class="city-head">
+    <span class="num">02</span>
+    <h2>Sevilla</h2>
+    <span class="en">세비야 · 8.5 (수) – 8.6 (목)</span>
+  </div>
+  <div class="tile-divider"><span></span></div>
+
+  <!-- DAY 5 -->
+  <div class="day" id="day5">
+    <div class="day-label">
+      <div class="badge">5</div>
+      <div class="txt"><h3>안달루시아의 심장 — 알카사르 · 대성당</h3><div class="date">8월 5일 (수)</div></div>
+    </div>
+    <div class="row"><div class="time">09:15<br>–09:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">알카사르로 이동</span><span class="note">도보 7분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jardin_de_las_Damas_-_Alcazar_of_Seville.JPG?width=700" alt="Real Alcázar de Sevilla" loading="lazy">
+      <div class="body">
+        <div class="kicker">09:30 – 12:30 · 여행</div>
+        <h4>레알 알카사르 (Real Alcázar)</h4>
+        <div class="time-note">입장료 €15.50 · 8월 성수기 사전 예약 필수</div>
+        <p>이슬람 무데하르 양식과 고딕·르네상스 양식이 층층이 겹친 왕궁으로, 지금도 스페인 왕실이 세비야 방문 시 머무는 곳입니다. 정교한 타일 아라베스크 문양과 오렌지 나무 정원이 어우러져 있습니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">12:30<br>–13:50</div><div class="content"><span class="tag food">식당</span><div><span class="name">Bodega Santa Cruz Las Columnas</span><span class="note">도보 4분 · €14.00</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Seville_Cathedral.jpg?width=700" alt="Seville Cathedral & Giralda" loading="lazy">
+      <div class="body">
+        <div class="kicker">13:50 – 16:00 · 여행</div>
+        <h4>세비야 대성당 & 히랄다 탑</h4>
+        <div class="time-note">도보 2분 · 세계에서 가장 큰 고딕 성당</div>
+        <p>콜럼버스의 무덤이 있는 것으로도 유명한 세계 최대 규모의 고딕 성당. 옛 모스크의 미나렛이었던 히랄다 탑은 계단 대신 완만한 경사로로 되어 있어 말을 타고 오를 수 있었다고 전해집니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">16:00<br>–16:40</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">Sabor a España</span><span class="note">도보 3분 · 뚜론</span></div></div></div>
+    <div class="row"><div class="time">16:40<br>–17:40</div><div class="content"><span class="tag move">여행</span><div><span class="name">황금의 탑 + 이사벨 2세 다리</span><span class="note">도보 7분 · 과달키비르 강변의 12각 탑</span></div></div></div>
+    <div class="row"><div class="time">17:40<br>–18:10</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">Centro Cerámica Triana</span><span class="note">이사벨 다리에서 도보 2분 · 트리아나 세라믹</span></div></div></div>
+    <div class="row"><div class="time">18:10<br>–19:30</div><div class="content"><span class="tag food">식당</span><div><span class="name">저녁 — 라 브루닐다</span><span class="note">도보 8분</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Espacio_Metropol_Parasol_in_Sevilla.JPG?width=700" alt="Metropol Parasol" loading="lazy">
+      <div class="body">
+        <div class="kicker">19:30 – 21:45 · 여행</div>
+        <h4>메트로폴 파라솔 (라스 세타스)</h4>
+        <div class="time-note">도보 15분 · 세계 최대 목조 구조물</div>
+        <p>버섯 모양의 거대한 목조 파라솔 구조물로 옛 시장 부지에 세워졌습니다. 옥상 전망대에서 세비야 구시가지 전경을 한눈에 볼 수 있어 노을 시간대 방문을 추천합니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">21:45<br>–22:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">숙소로 이동</span><span class="note">도보 12분</span></div></div></div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day" id="day6">
+    <div class="day-label">
+      <div class="badge">6</div>
+      <div class="txt"><h3>인터뷰 후 포르투로</h3><div class="date">8월 6일 (목)</div></div>
+    </div>
+    <div class="row"><div class="time">09:30<br>–11:00</div><div class="content"><span class="tag interview">인터뷰</span><div><span class="name">메트로폴 파라솔 인터뷰</span><span class="note">₩24,311</span></div></div></div>
+    <div class="row"><div class="time">11:00<br>–11:40</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">Orange Tree Sevilla</span><span class="note">도보 13분</span></div></div></div>
+    <div class="row"><div class="time">11:40<br>–12:00</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">체크아웃</span><span class="note">짐 맡길 곳 확인 필요</span></div></div></div>
+    <div class="row"><div class="time">12:00<br>–13:30</div><div class="content"><span class="tag food">식당</span><div><span class="name">점심 — Vineria San Telmo</span></div></div></div>
+    <div class="row"><div class="time">13:30<br>–14:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">공항으로 이동</span></div></div></div>
+    <div class="row"><div class="time">14:30<br>–16:55</div><div class="content"><span class="tag move">이동</span><div><span class="name">세비야 → 포르투</span><span class="note">항공료 €68.12 · 프란시스쿠 드 사 카르네이루 공항 도착</span></div></div></div>
+    <div class="row"><div class="time">16:55<br>–18:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">숙소로 이동 · 체크인</span><span class="note">Rua da Bainharia 79</span></div></div></div>
+    <div class="row"><div class="time">18:30<br>–19:30</div><div class="content"><span class="tag move">여행</span><div><span class="name">모루 정원</span><span class="note">도보 15분 · 강 건너 가이아 전망대</span></div></div></div>
+    <div class="row"><div class="time">19:30<br>–21:00</div><div class="content"><span class="tag food">식당</span><div><span class="name">저녁식사</span><span class="note">식당 미정</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ribeira_(Porto).jpg?width=700" alt="Praça da Ribeira, Porto" loading="lazy">
+      <div class="body">
+        <div class="kicker">21:00 – 22:00 · 여행</div>
+        <h4>히베이라 광장 (Praça da Ribeira)</h4>
+        <p>도루 강변을 따라 알록달록한 옛 건물들이 늘어선, 유네스코 세계유산으로 지정된 포르투의 심장부입니다. 강 건너로 동 루이스 1세 다리와 와인 저장고가 있는 가이아 지구가 마주 보입니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">22:00<br>–22:00+1</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">숙소</span><span class="note">Rua da Bainharia 79 · 도보 8분 거리</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ PORTO ============ -->
+<section class="city-block porto" id="porto">
+  <div class="city-head">
+    <span class="num">03</span>
+    <h2>Porto</h2>
+    <span class="en">포르투 · 8.7 (금) – 8.8 (토)</span>
+  </div>
+  <div class="tile-divider"><span></span></div>
+
+  <!-- DAY 7 -->
+  <div class="day" id="day7">
+    <div class="day-label">
+      <div class="badge">7</div>
+      <div class="txt"><h3>타일과 서점의 도시</h3><div class="date">8월 7일 (금)</div></div>
+    </div>
+    <div class="row"><div class="time">08:40<br>–08:50</div><div class="content"><span class="tag move">이동</span><div><span class="name">볼량시장으로 이동</span><span class="note">버스 5분</span></div></div></div>
+    <div class="row"><div class="time">08:50<br>–10:40</div><div class="content"><span class="tag move">여행</span><div><span class="name">볼량시장 (Mercado do Bolhão)</span><span class="note">1914년 개장한 포르투 대표 재래시장</span></div></div></div>
+    <div class="row"><div class="time">10:40<br>–12:00</div><div class="content"><span class="tag interview">인터뷰</span><div><span class="name">포르투 시청사</span><span class="note">도보 6분</span></div></div></div>
+    <div class="row"><div class="time">12:00<br>–13:30</div><div class="content"><span class="tag food">식당</span><div><span class="name">점심 — Majestic Café</span><span class="note">도보 9분 · 아르누보 양식의 유서 깊은 카페</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Livraria_Lello,_Porto.jpg?width=700" alt="Livraria Lello" loading="lazy">
+      <div class="body">
+        <div class="kicker">13:30 – 14:30 · 여행</div>
+        <h4>렐루 서점 (Livraria Lello)</h4>
+        <div class="time-note">도보 13분 · 세계에서 가장 아름다운 서점 중 하나</div>
+        <p>1906년 문을 연 네오고딕 양식 서점으로, 붉은 곡선 계단과 스테인드글라스 천장이 인상적입니다. 조앤 롤링이 포르투 거주 당시 영감을 받았다는 이야기로도 유명합니다.</p>
+      </div>
+    </div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Porto_-_Torres_dos_cl%C3%A9rigos.JPG?width=700" alt="Clérigos Tower" loading="lazy">
+      <div class="body">
+        <div class="kicker">14:30 – 15:00 · 여행</div>
+        <h4>클레리구스 성당 & 탑</h4>
+        <div class="time-note">도보 2분</div>
+        <p>포르투 스카이라인의 상징인 75m 높이의 바로크 양식 종탑. 225개의 계단을 오르면 도시 전체와 도루 강까지 한눈에 담을 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">15:00<br>–17:00</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">Claus Porto</span><span class="note">도보 6분 · 토란자, 메이아 두지아, 포르투인어바틀</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Porto.Cathedral01.jpg?width=700" alt="Porto Cathedral" loading="lazy">
+      <div class="body">
+        <div class="kicker">17:00 – 18:30 · 여행</div>
+        <h4>포르투 대성당 (Sé do Porto)</h4>
+        <div class="time-note">인어바틀에서 도보 6분</div>
+        <p>12세기에 지어진 로마네스크 양식 요새형 성당으로, 포르투에서 가장 오래된 기념물 중 하나입니다. 회랑을 장식한 파란 아줄레주 타일이 특히 아름답습니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">18:30<br>–20:00</div><div class="content"><span class="tag food">식당</span><div><span class="name">저녁 — Cozinha dos Lóios</span><span class="note">도보 5분</span></div></div></div>
+    <div class="row"><div class="time">20:00<br>–21:00</div><div class="content"><span class="tag shop">쇼핑</span><div><span class="name">마트 (Largo dos Lóios 46)</span><span class="note">호박잼, 캔 등</span></div></div></div>
+
+    <div class="sight">
+      <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sao_Bento_train_station_Porto_Portugal.jpg?width=700" alt="São Bento Railway Station" loading="lazy">
+      <div class="body">
+        <div class="kicker">21:00 – 22:00 · 여행</div>
+        <h4>상 벤투 기차역 (São Bento)</h4>
+        <div class="time-note">숙소에 짐 놓고 도보 4분</div>
+        <p>수도원 자리에 지어진 1916년 완공 기차역으로, 대합실 벽면을 뒤덮은 약 2만 장의 파란 아줄레주 타일이 포르투갈 역사를 그림처럼 보여줍니다.</p>
+      </div>
+    </div>
+    <div class="row"><div class="time">22:00<br>–22:00+1</div><div class="content"><span class="tag stay">숙소</span><div><span class="name">Rua da Bainharia 79</span></div></div></div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day" id="day8">
+    <div class="day-label">
+      <div class="badge">8</div>
+      <div class="txt"><h3>리스본으로 이동</h3><div class="date">8월 8일 (토)</div></div>
+    </div>
+    <div class="row"><div class="time">09:00<br>–09:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">캄파냐 역으로 이동</span><span class="note">택시 14분</span></div></div></div>
+    <div class="row"><div class="time">09:30<br>–12:30</div><div class="content"><span class="tag move">이동</span><div><span class="name">캄파냐역 → 리스본 (Santa Apolónia)</span></div></div></div>
+    <div class="row"><div class="time">12:30<br>–13:00</div><div class="content"><span class="tag move">이동</span><div><span class="name">산타 아폴로니아 → 숙소 체크인</span><span class="note">Esqina Urban Lodge · 택시 20분</span></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line"></div>
+  구글 시트 원본 일정 기준으로 정리한 페이지입니다 · 세부 시간·비용은 현지 사정에 따라 달라질 수 있어요<br>
+  8월 8일 이후(리스본) 일정은 원본 시트에 아직 채워져 있지 않아 이 페이지에도 반영되지 않았습니다.
+</footer>
+
+</body>
+</html>
